@@ -1,1 +1,862 @@
 
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Designer — Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#171715',
+            paper: '#F4F2EC',
+            muted: '#85847D',
+            line: '#D9D6CE',
+            accent: '#D9FF69'
+          },
+          fontFamily: {
+            display: ['Technor', 'Arial', 'sans-serif'],
+            body: ['Supreme', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Replace these URLs with your licensed font files */
+    @font-face {
+      font-family: 'Technor';
+      src: url('./fonts/Technor-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Technor';
+      src: url('./fonts/Technor-Medium.woff2') format('woff2');
+      font-weight: 500;
+    }
+
+    @font-face {
+      font-family: 'Supreme';
+      src: url('./fonts/Supreme-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: 'Supreme';
+      src: url('./fonts/Supreme-Medium.woff2') format('woff2');
+      font-weight: 500;
+    }
+
+    @font-face {
+      font-family: 'Supreme';
+      src: url('./fonts/Supreme-Semibold.woff2') format('woff2');
+      font-weight: 600;
+    }
+
+    body {
+      background: #F4F2EC;
+      color: #171715;
+      font-family: 'Supreme', Arial, sans-serif;
+    }
+
+    .display {
+      font-family: 'Technor', Arial, sans-serif;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .marquee-track.reverse {
+      animation-direction: reverse;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .project-image {
+      transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.035);
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .reveal {
+      animation: reveal .8s ease both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::selection {
+      background: #D9FF69;
+      color: #171715;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="fixed top-0 left-0 w-full z-50 bg-paper/90 backdrop-blur-xl border-b border-line">
+  <nav class="max-w-[1440px] mx-auto px-6 lg:px-12 h-[76px] flex items-center justify-between">
+
+    <a href="#" class="display text-xl font-medium tracking-tight">
+      DESIGNER<span class="text-muted">.</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-9 text-sm">
+      <a href="#work" class="hover:text-muted transition">Work</a>
+      <a href="#about" class="hover:text-muted transition">About</a>
+      <a href="#process" class="hover:text-muted transition">Process</a>
+      <a href="#experience" class="hover:text-muted transition">Experience</a>
+    </div>
+
+    <a href="#contact"
+      class="bg-ink text-white rounded-full px-5 py-3 text-sm hover:bg-black transition">
+      Let's Talk ↗
+    </a>
+
+  </nav>
+</header>
+
+
+<!-- HERO -->
+<section class="pt-36 md:pt-48 pb-20 md:pb-28 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+
+    <div class="flex items-center justify-between mb-12">
+      <p class="text-sm text-muted">PRODUCT DESIGNER / UX/UI DESIGNER</p>
+      <p class="text-sm text-muted">BASED IN CHENNAI, INDIA ↗</p>
+    </div>
+
+    <h1 class="display text-[clamp(3.2rem,8.5vw,8.5rem)] leading-[.98] tracking-[-.055em] max-w-[1250px] reveal">
+      I turn complex ideas into
+      <span class="text-[#96948C]">intuitive digital</span>
+      experiences.
+    </h1>
+
+    <div class="mt-12 flex flex-col md:flex-row md:items-end justify-between gap-10">
+
+      <p class="text-lg md:text-xl leading-relaxed text-[#65645E] max-w-[520px]">
+        I simplify complex workflows, structure information, and transform business requirements into meaningful digital products.
+      </p>
+
+      <div class="flex gap-3 shrink-0">
+        <a href="#work"
+          class="bg-ink text-white rounded-full px-7 py-4 text-sm hover:bg-black transition">
+          Explore my work ↗
+        </a>
+        <a href="#contact"
+          class="border border-line rounded-full px-7 py-4 text-sm hover:bg-white transition">
+          Get in touch
+        </a>
+      </div>
+
+    </div>
+
+    <div class="mt-20 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+        <span class="text-sm">Open to freelance projects & collaborations</span>
+      </div>
+      <span class="text-sm text-muted">Scroll to explore ↓</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- STATS -->
+<section class="px-6 lg:px-12 pb-24" id="about">
+  <div class="max-w-[1440px] mx-auto border-t border-b border-line py-10">
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-10">
+
+      <div>
+        <h2 class="display text-6xl md:text-7xl tracking-tight">24+</h2>
+        <p class="text-lg mt-3">Projects shipped</p>
+        <p class="text-sm text-muted mt-1">End-to-end digital experiences</p>
+      </div>
+
+      <div>
+        <h2 class="display text-6xl md:text-7xl tracking-tight">3.5+</h2>
+        <p class="text-lg mt-3">Years of experience</p>
+        <p class="text-sm text-muted mt-1">UX/UI & Product Design</p>
+      </div>
+
+      <div>
+        <h2 class="display text-6xl md:text-7xl tracking-tight">5+</h2>
+        <p class="text-lg mt-3">Cross-functional teams</p>
+        <p class="text-sm text-muted mt-1">Design, product & development</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERTISE MARQUEE -->
+<section class="bg-ink text-white py-7 overflow-hidden">
+  <div class="marquee-track">
+    <div class="flex items-center shrink-0">
+      <span class="display text-3xl md:text-5xl px-8">PRODUCT THINKING</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">UX STRATEGY</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">DESIGN SYSTEMS</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">COMPLEX PROBLEM SOLVING</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">DATA VISUALIZATION</span>
+      <span class="text-accent text-3xl">✳</span>
+    </div>
+    <div class="flex items-center shrink-0" aria-hidden="true">
+      <span class="display text-3xl md:text-5xl px-8">PRODUCT THINKING</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">UX STRATEGY</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">DESIGN SYSTEMS</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">COMPLEX PROBLEM SOLVING</span>
+      <span class="text-accent text-3xl">✳</span>
+      <span class="display text-3xl md:text-5xl px-8">DATA VISUALIZATION</span>
+      <span class="text-accent text-3xl">✳</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- SELECTED WORK -->
+<section id="work" class="py-28 px-6 lg:px-12">
+
+  <div class="max-w-[1440px] mx-auto">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      <div>
+        <p class="text-sm text-muted mb-5">01 / PORTFOLIO</p>
+        <h2 class="display text-6xl md:text-8xl tracking-tight">Selected Work<span class="text-muted">.</span></h2>
+      </div>
+
+      <p class="text-muted max-w-[320px] leading-relaxed">
+        A collection of ideas turned into meaningful digital experiences.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-7 gap-y-14">
+
+      <!-- PROJECT 01 -->
+      <article class="project-card group">
+        <a href="#" aria-label="View Trichella case study">
+          <div class="relative aspect-[4/3] bg-[#E5DDD0] overflow-hidden rounded-sm">
+            <div class="project-image absolute inset-0 flex items-center justify-center p-8">
+              <div class="w-[75%] bg-[#FAF7F0] shadow-2xl rounded-xl p-5">
+                <div class="flex justify-between text-xs mb-8">
+                  <span class="font-semibold">TRICHELLA</span>
+                  <span>Haircare</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <p class="display text-3xl leading-tight">Your hair journey starts here.</p>
+                    <div class="mt-5 bg-[#1B6A63] text-white text-xs px-3 py-2 rounded-full inline-block">Start assessment</div>
+                  </div>
+                  <div class="rounded-lg bg-[#E9DCC9] flex items-center justify-center text-5xl">✳</div>
+                </div>
+              </div>
+            </div>
+            <span class="absolute top-5 right-5 bg-paper rounded-full w-11 h-11 flex items-center justify-center group-hover:rotate-45 transition">↗</span>
+          </div>
+        </a>
+        <div class="flex justify-between mt-5 gap-3">
+          <div>
+            <h3 class="display text-3xl">Trichella</h3>
+            <p class="text-sm text-muted mt-2">Doctor-backed digital haircare experience</p>
+          </div>
+          <span class="text-xs text-muted mt-2">01 / 06</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="tag">Healthcare</span>
+          <span class="tag">E-commerce</span>
+          <span class="tag">UX/UI</span>
+        </div>
+      </article>
+
+
+      <!-- PROJECT 02 -->
+      <article class="project-card group">
+        <a href="#" aria-label="View Trichella Leaderboard case study">
+          <div class="relative aspect-[4/3] bg-[#DDE3D8] overflow-hidden rounded-sm">
+            <div class="project-image absolute inset-0 p-8 flex items-center justify-center">
+              <div class="w-[85%] bg-white rounded-xl shadow-2xl p-5">
+                <div class="flex justify-between text-xs mb-5">
+                  <b>Performance Overview</b>
+                  <span class="text-gray-400">Leaderboard</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mb-5">
+                  <div class="bg-[#F1F4ED] p-3 rounded-lg">
+                    <p class="text-xs text-gray-500">Ranking</p>
+                    <b class="text-2xl">#01</b>
+                  </div>
+                  <div class="bg-[#F1F4ED] p-3 rounded-lg">
+                    <p class="text-xs text-gray-500">Score</p>
+                    <b class="text-2xl">92</b>
+                  </div>
+                  <div class="bg-[#F1F4ED] p-3 rounded-lg">
+                    <p class="text-xs text-gray-500">Progress</p>
+                    <b class="text-2xl">+18%</b>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <div class="h-3 bg-[#1B6A63] rounded-full w-[90%]"></div>
+                  <div class="h-3 bg-[#A6BBAE] rounded-full w-[70%]"></div>
+                  <div class="h-3 bg-[#D5DED5] rounded-full w-[55%]"></div>
+                </div>
+              </div>
+            </div>
+            <span class="absolute top-5 right-5 bg-paper rounded-full w-11 h-11 flex items-center justify-center group-hover:rotate-45 transition">↗</span>
+          </div>
+        </a>
+        <div class="flex justify-between mt-5">
+          <div>
+            <h3 class="display text-3xl">Trichella Leaderboard</h3>
+            <p class="text-sm text-muted mt-2">Performance tracking & data visualization</p>
+          </div>
+          <span class="text-xs text-muted mt-2">02 / 06</span>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <span class="tag">Dashboard</span>
+          <span class="tag">Data Visualization</span>
+        </div>
+      </article>
+
+
+      <!-- PROJECT 03 -->
+      <article class="project-card group">
+        <a href="#" aria-label="View VCare project">
+          <div class="relative aspect-[4/3] bg-[#E8DCD5] overflow-hidden rounded-sm">
+            <div class="project-image absolute inset-0 flex items-center justify-center p-8">
+              <div class="w-[75%] bg-[#FAF8F4] shadow-2xl rounded-xl p-5">
+                <div class="text-xs tracking-widest mb-8">VCARE PRODUCTS</div>
+                <div class="display text-4xl leading-tight mb-5">Care that starts with you.</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-[#E5D3C3] aspect-square rounded-lg"></div>
+                  <div class="bg-[#D7DFD2] aspect-square rounded-lg"></div>
+                  <div class="bg-[#E7DCCF] aspect-square rounded-lg"></div>
+                </div>
+                <p class="text-xs mt-4">Discover your everyday essentials.</p>
+              </div>
+            </div>
+            <span class="absolute top-5 right-5 bg-paper rounded-full w-11 h-11 flex items-center justify-center group-hover:rotate-45 transition">↗</span>
+          </div>
+        </a>
+        <div class="flex justify-between mt-5">
+          <div>
+            <h3 class="display text-3xl">VCare Products</h3>
+            <p class="text-sm text-muted mt-2">Improving digital shopping experiences</p>
+          </div>
+          <span class="text-xs text-muted mt-2">03 / 06</span>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <span class="tag">UX Audit</span>
+          <span class="tag">E-commerce</span>
+          <span class="tag">UI Design</span>
+        </div>
+      </article>
+
+
+      <!-- PROJECT 04 -->
+      <article class="project-card group">
+        <a href="#" aria-label="View Smart Business Analytics project">
+          <div class="relative aspect-[4/3] bg-[#DADCE2] overflow-hidden rounded-sm">
+            <div class="project-image absolute inset-0 flex items-center justify-center p-8">
+              <div class="w-[85%] bg-white shadow-2xl rounded-xl p-5">
+                <p class="text-xs font-semibold mb-5">BUSINESS OVERVIEW</p>
+                <div class="grid grid-cols-3 gap-2 mb-5">
+                  <div class="bg-[#F0F1F5] rounded-lg p-3">
+                    <p class="text-xs text-gray-500">Revenue</p>
+                    <b class="text-lg">₹8.4L</b>
+                  </div>
+                  <div class="bg-[#F0F1F5] rounded-lg p-3">
+                    <p class="text-xs text-gray-500">Orders</p>
+                    <b class="text-lg">1,240</b>
+                  </div>
+                  <div class="bg-[#F0F1F5] rounded-lg p-3">
+                    <p class="text-xs text-gray-500">Growth</p>
+                    <b class="text-lg">12%</b>
+                  </div>
+                </div>
+                <div class="h-28 flex items-end gap-3 border-b border-gray-200 px-3">
+                  <div class="w-full h-[35%] bg-[#8795B0] rounded-t"></div>
+                  <div class="w-full h-[55%] bg-[#8795B0] rounded-t"></div>
+                  <div class="w-full h-[45%] bg-[#8795B0] rounded-t"></div>
+                  <div class="w-full h-[80%] bg-[#8795B0] rounded-t"></div>
+                  <div class="w-full h-[65%] bg-[#8795B0] rounded-t"></div>
+                  <div class="w-full h-[95%] bg-[#8795B0] rounded-t"></div>
+                </div>
+              </div>
+            </div>
+            <span class="absolute top-5 right-5 bg-paper rounded-full w-11 h-11 flex items-center justify-center group-hover:rotate-45 transition">↗</span>
+          </div>
+        </a>
+        <div class="flex justify-between mt-5">
+          <div>
+            <h3 class="display text-3xl">Smart Business Analytics</h3>
+            <p class="text-sm text-muted mt-2">Turning complex data into actionable insights</p>
+          </div>
+          <span class="text-xs text-muted mt-2">04 / 06</span>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <span class="tag">SaaS</span>
+          <span class="tag">ERP</span>
+          <span class="tag">Dashboard</span>
+        </div>
+      </article>
+
+
+      <!-- PROJECT 05 -->
+      <article class="project-card group">
+        <a href="#" aria-label="View Prabareddy project">
+          <div class="relative aspect-[4/3] bg-[#E7DFD2] overflow-hidden rounded-sm">
+            <div class="project-image absolute inset-0 flex items-center justify-center p-8">
+              <div class="w-[78%] bg-[#FBF8F0] rounded-xl shadow-2xl p-5">
+                <p class="text-xs tracking-widest mb-8">PRABAREDDY</p>
+                <div class="grid grid-cols-2 gap-3 items-center">
+                  <div>
+                    <p class="display text-4xl leading-tight">Timeless, by design.</p>
+                    <p class="text-xs mt-3">Discover the collection.</p>
+                  </div>
+                  <div class="bg-[#E9DCC8] aspect-square rounded-full flex items-center justify-center text-6xl">◇</div>
+                </div>
+              </div>
+            </div>
+            <span class="absolute top-5 right-5 bg-paper rounded-full w-11 h-11 flex items-center justify-center group-hover:rotate-45 transition">↗</span>
+          </div>
+        </a>
+        <div class="flex justify-between mt-5">
+          <div>
+            <h3 class="display text-3xl">Prabareddy</h3>
+            <p class="text-sm text-muted mt-2">Premium jewellery shopping experience</p>
+          </div>
+          <span class="text-xs text-muted mt-2">05 / 06</span>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <span class="tag">Luxury E-commerce</span>
+          <span class="tag">Customization</span>
+        </div>
+      </article>
+
+
+      <!-- PROJECT 06 -->
+      <article class="project-card group">
+        <a href="#" aria-label="View Custom PC Rental project">
+          <div class="relative aspect-[4/3] bg-[#D7DDE0] overflow-hidden rounded-sm">
+            <div class="project-image absolute inset-0 flex items-center justify-center p-8">
+              <div class="w-[78%] bg-[#F7F8F9] rounded-xl shadow-2xl p-5">
+                <p class="text-xs tracking-widest mb-7">CUSTOM PC RENTAL</p>
+                <div class="grid grid-cols-2 gap-4 items-center">
+                  <div>
+                    <p class="display text-4xl leading-tight">Build your setup.</p>
+                    <p class="text-xs text-gray-500 mt-3">Configure. Rent. Experience.</p>
+                  </div>
+                  <div class="bg-[#C9D3DA] aspect-square rounded-xl flex items-center justify-center text-6xl">▣</div>
+                </div>
+              </div>
+            </div>
+            <span class="absolute top-5 right-5 bg-paper rounded-full w-11 h-11 flex items-center justify-center group-hover:rotate-45 transition">↗</span>
+          </div>
+        </a>
+        <div class="flex justify-between mt-5">
+          <div>
+            <h3 class="display text-3xl">Custom PC Rental</h3>
+            <p class="text-sm text-muted mt-2">Simplifying PC configuration and rental</p>
+          </div>
+          <span class="text-xs text-muted mt-2">06 / 06</span>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <span class="tag">Web Design</span>
+          <span class="tag">Configuration</span>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- HOW I DESIGN -->
+<section id="process" class="bg-ink text-paper py-28 px-6 lg:px-12">
+
+  <div class="max-w-[1440px] mx-auto">
+
+    <p class="text-sm text-gray-500 mb-5">02 / MY APPROACH</p>
+
+    <div class="grid md:grid-cols-2 gap-12 mb-20">
+      <h2 class="display text-6xl md:text-8xl tracking-tight">
+        How I<br/>design<span class="text-accent">.</span>
+      </h2>
+
+      <p class="text-gray-400 text-lg leading-relaxed md:self-end max-w-lg">
+        My process starts with understanding the problem. I simplify complex workflows, explore possibilities, and create digital experiences that balance user needs with business goals.
+      </p>
+    </div>
+
+    <div class="border-t border-white/20">
+
+      <div class="process-row">
+        <span class="text-gray-500 text-sm">01</span>
+        <h3 class="display text-3xl md:text-5xl">Discover</h3>
+        <p class="text-gray-400">Understand user needs, business goals and project requirements.</p>
+      </div>
+
+      <div class="process-row">
+        <span class="text-gray-500 text-sm">02</span>
+        <h3 class="display text-3xl md:text-5xl">Define</h3>
+        <p class="text-gray-400">Identify problems, simplify complex flows and structure information.</p>
+      </div>
+
+      <div class="process-row">
+        <span class="text-gray-500 text-sm">03</span>
+        <h3 class="display text-3xl md:text-5xl">Explore</h3>
+        <p class="text-gray-400">Develop ideas, map user journeys and create wireframes.</p>
+      </div>
+
+      <div class="process-row">
+        <span class="text-gray-500 text-sm">04</span>
+        <h3 class="display text-3xl md:text-5xl">Design</h3>
+        <p class="text-gray-400">Craft intuitive interfaces, interactions and responsive experiences.</p>
+      </div>
+
+      <div class="process-row">
+        <span class="text-gray-500 text-sm">05</span>
+        <h3 class="display text-3xl md:text-5xl">Validate</h3>
+        <p class="text-gray-400">Gather feedback, test usability and refine design solutions.</p>
+      </div>
+
+      <div class="process-row">
+        <span class="text-gray-500 text-sm">06</span>
+        <h3 class="display text-3xl md:text-5xl">Deliver</h3>
+        <p class="text-gray-400">Prepare prototypes, specifications and collaborate with developers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERTISE -->
+<section class="py-28 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+
+    <p class="text-sm text-muted mb-5">03 / WHAT I DO</p>
+    <h2 class="display text-6xl md:text-8xl tracking-tight mb-16">
+      Areas of expertise<span class="text-muted">.</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <div class="expertise-card">
+        <span class="text-sm text-muted">01 / PRODUCT</span>
+        <h3 class="display text-4xl mt-8 mb-5">Product Design</h3>
+        <p class="text-muted leading-relaxed">Connecting user needs, product functionality and business objectives to create useful digital products.</p>
+        <div class="flex flex-wrap gap-2 mt-8">
+          <span class="tag">Product Thinking</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">User Journeys</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <span class="text-sm text-muted">02 / EXPERIENCE</span>
+        <h3 class="display text-4xl mt-8 mb-5">UX Design</h3>
+        <p class="text-muted leading-relaxed">Simplifying complex workflows and organizing information into clear, intuitive user experiences.</p>
+        <div class="flex flex-wrap gap-2 mt-8">
+          <span class="tag">User Flows</span>
+          <span class="tag">Wireframes</span>
+          <span class="tag">Information Architecture</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <span class="text-sm text-muted">03 / INTERFACE</span>
+        <h3 class="display text-4xl mt-8 mb-5">UI Design</h3>
+        <p class="text-muted leading-relaxed">Creating clean, consistent and accessible interfaces with strong visual hierarchy.</p>
+        <div class="flex flex-wrap gap-2 mt-8">
+          <span class="tag">Visual Design</span>
+          <span class="tag">Design Systems</span>
+          <span class="tag">Responsive UI</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <span class="text-sm text-muted">04 / EXECUTION</span>
+        <h3 class="display text-4xl mt-8 mb-5">Product Execution</h3>
+        <p class="text-muted leading-relaxed">Bringing concepts to life through prototyping, documentation and close developer collaboration.</p>
+        <div class="flex flex-wrap gap-2 mt-8">
+          <span class="tag">Prototyping</span>
+          <span class="tag">Design Handoff</span>
+          <span class="tag">Collaboration</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- TOOLKIT -->
+<section class="bg-[#E9E7DF] py-24 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+
+    <p class="text-sm text-muted mb-5">04 / MY TOOLKIT</p>
+    <div class="flex flex-col md:flex-row justify-between gap-8">
+      <h2 class="display text-6xl md:text-7xl">Tools I work with.</h2>
+      <p class="text-muted max-w-sm leading-relaxed md:self-end">
+        The tools that help me explore ideas, solve problems and bring product experiences to life.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-14">
+
+      <div class="tool-card">
+        <div class="text-3xl mb-8">✳</div>
+        <h3 class="text-xl font-semibold">Figma</h3>
+        <p class="text-sm text-muted mt-2">Design & prototyping</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="text-3xl mb-8">◈</div>
+        <h3 class="text-xl font-semibold">FigJam</h3>
+        <p class="text-sm text-muted mt-2">Ideation & collaboration</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="text-3xl mb-8">◉</div>
+        <h3 class="text-xl font-semibold">Photoshop</h3>
+        <p class="text-sm text-muted mt-2">Image editing</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="text-3xl mb-8">△</div>
+        <h3 class="text-xl font-semibold">Illustrator</h3>
+        <p class="text-sm text-muted mt-2">Graphic design</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-28 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+
+    <p class="text-sm text-muted mb-5">05 / CAREER JOURNEY</p>
+
+    <h2 class="display text-6xl md:text-8xl mb-16">
+      Experience<span class="text-muted">.</span>
+    </h2>
+
+    <div class="border-t border-line">
+
+      <div class="experience-row">
+        <div>
+          <p class="text-sm text-muted">JUL 2024 — PRESENT</p>
+          <h3 class="display text-3xl mt-3">UX/UI Designer</h3>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold">Praba's Vcare Health Clinic Pvt. Ltd.</h4>
+          <p class="text-sm text-muted mt-2">Healthcare · E-commerce · Digital Products</p>
+        </div>
+        <span class="text-sm text-muted">01</span>
+      </div>
+
+      <div class="experience-row">
+        <div>
+          <p class="text-sm text-muted">NOV 2022 — FEB 2024</p>
+          <h3 class="display text-3xl mt-3">UX/UI & Graphic Designer</h3>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold">Gway Tech Solutions Pvt. Ltd.</h4>
+          <p class="text-sm text-muted mt-2">Web Design · UX/UI · Graphic Design</p>
+        </div>
+        <span class="text-sm text-muted">02</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="bg-ink text-paper py-28 md:py-36 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+
+    <p class="text-sm text-gray-500 mb-8">06 / LET'S CONNECT</p>
+
+    <h2 class="display text-6xl md:text-[100px] leading-[.98] tracking-tight max-w-[1100px]">
+      Have a problem worth solving?
+      <span class="text-accent">Let's design the solution.</span>
+    </h2>
+
+    <div class="mt-16 flex flex-col md:flex-row justify-between gap-12 border-b border-white/20 pb-16">
+
+      <div>
+        <p class="text-gray-400 max-w-md leading-relaxed">
+          Open to freelance projects, product design opportunities and creative collaborations. Let's connect and build something meaningful.
+        </p>
+
+        <a href="mailto:yourmail@example.com"
+          class="inline-flex items-center gap-3 mt-9 bg-accent text-ink rounded-full px-8 py-4 hover:bg-white transition font-semibold">
+          Start a conversation ↗
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-5 text-lg">
+        <a href="mailto:yourmail@example.com" class="hover:text-accent transition">Email ↗</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">LinkedIn ↗</a>
+        <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">Behance ↗</a>
+      </div>
+
+    </div>
+
+    <footer class="flex flex-col md:flex-row justify-between gap-4 pt-8 text-sm text-gray-500">
+      <p>Designed with purpose. Built with curiosity.</p>
+      <p>© 2026 · Product Designer · Chennai, India</p>
+      <a href="#" class="hover:text-white transition">Back to top ↑</a>
+    </footer>
+
+  </div>
+</section>
+
+
+<style>
+  .tag {
+    border: 1px solid #D9D6CE;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    color: #68675F;
+    display: inline-block;
+  }
+
+  .process-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+  }
+
+  .expertise-card {
+    padding: 35px;
+    min-height: 290px;
+    border: 1px solid #D9D6CE;
+    transition: background .3s ease, transform .3s ease;
+  }
+
+  .expertise-card:hover {
+    background: white;
+    transform: translateY(-4px);
+  }
+
+  .tool-card {
+    background: #F4F2EC;
+    padding: 25px;
+    min-height: 170px;
+    border-radius: 4px;
+    transition: transform .3s ease;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .experience-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 40px;
+    gap: 20px;
+    align-items: center;
+    padding: 38px 0;
+    border-bottom: 1px solid #D9D6CE;
+  }
+
+  @media(max-width: 768px) {
+    .process-row {
+      grid-template-columns: 35px 1fr;
+      gap: 12px;
+    }
+
+    .process-row p {
+      grid-column: 2;
+      font-size: 14px;
+    }
+
+    .experience-row {
+      grid-template-columns: 1fr 30px;
+    }
+
+    .experience-row div:nth-child(2) {
+      grid-column: 1;
+    }
+
+    .experience-row span {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>
+
+<script>
+  // Smooth navigation and reveal animations
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
